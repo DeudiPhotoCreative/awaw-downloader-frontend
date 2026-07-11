@@ -69,7 +69,7 @@ function App() {
     setScanProgress({ current: 0, total: fileList.length, currentFile: 'Memulai koneksi...' });
 
     try {
-      const response = await fetch('https://awaw-downloader-backend-1bqmlxsws.vercel.app/api/scan', {
+      const response = await fetch('https://awaw-downloader-backend.vercel.app/api/scan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ driveLink, fileList })
@@ -130,7 +130,7 @@ function App() {
         const file = scanResults.found[i];
         setDownloadProgress({ current: i + 1, total: scanResults.found.length, currentFile: file.name });
 
-        const fileResponse = await fetch(`https://awaw-downloader-backend-1bqmlxsws.vercel.app/api/download/${file.id}`);
+        const fileResponse = await fetch(`https://awaw-downloader-backend.vercel.app/api/download/${file.id}`);
         if (!fileResponse.ok) throw new Error(`Gagal mengunduh ${file.name}`);
 
         const blob = await fileResponse.blob();
